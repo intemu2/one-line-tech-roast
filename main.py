@@ -20,14 +20,17 @@ def check_line(line):
     """Validate a candidate entry line.
 
     Returns (True, "") when the line is acceptable, otherwise
-    (False, reason). Rejects empty lines, lines over 160 characters,
-    lines containing a newline, lines that are not exactly one sentence,
-    and lines whose byte length is not 91.
+    (False, reason). Rejects empty lines, whitespace-only lines,
+    lines with leading or trailing whitespace, lines over 160
+    characters, lines containing a newline, lines that are not
+    exactly one sentence, and lines whose byte length is not 91.
     """
     if not line:
         return False, "line is empty"
     if not line.strip():
         return False, "line is only whitespace"
+    if line != line.strip():
+        return False, "line has leading or trailing whitespace"
     if "\n" in line or "\r" in line:
         return False, "line contains a newline"
     if len(line) > 160:
